@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نادين — استوديو الفيديو</title>
+<style>
+  :root{--bg:#fff8ec;--card:#fff;--ink:#33241a;--muted:#8a7466;--accent:#ff7a59;--accent2:#ffb347;--ok:#2e9e62;--line:#f3e2cf}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;background:rgba(255,248,236,.95);backdrop-filter:blur(6px);padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;z-index:5}
+  header h1{font-size:24px;margin:0;flex:1} header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .btn{border:0;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 14px rgba(255,122,89,.35)}
+  .btn:active{transform:scale(.97)} .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  main{padding:16px;max-width:900px;margin:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .thumb{aspect-ratio:9/12;background:#2b1d16;display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
+  .thumb video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .play{position:absolute;inset:auto;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .meta{padding:12px} .meta h3{margin:0 0 6px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+  .badge{padding:3px 10px;border-radius:999px;font-weight:700;font-size:12px}
+  .ready{background:#e3f6ec;color:var(--ok)} .draft{background:#fff1de;color:#b26a00}
+  .empty{text-align:center;padding:56px 20px;color:var(--muted)} .empty .art{font-size:64px} .empty h2{color:var(--ink)}
+  dialog{border:0;border-radius:22px;padding:0;width:min(94vw,520px);background:#000;overflow:hidden}
+  dialog::backdrop{background:rgba(0,0,0,.75)} dialog video{width:100%;max-height:82vh;display:block;background:#000}
+  .dlg-bar{display:flex;gap:8px;align-items:center;padding:10px;background:#fff} .dlg-bar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet{border:0;border-radius:22px;padding:20px;width:min(94vw,440px)} .sheet::backdrop{background:rgba(0,0,0,.5)}
+  .sheet h2{margin:0 0 14px} .sheet label{display:block;font-weight:700;margin:12px 0 6px}
+  .sheet input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;font-size:16px}
+  .sheet .actions{display:flex;gap:8px;margin-top:18px} .sheet .actions .btn{flex:1}
+  .hint{color:var(--muted);font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div style="flex:1"><h1>🎬 استوديو الفيديو</h1><p>فيديوهات نادين — محفوظة على جهازك</p></div>
+  <button class="btn" id="btnNew" type="button">+ فيديو جديد</button>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <div class="art">🎥</div>
+    <h2>لسه مفيش فيديوهات</h2>
+    <p>دوس «+ فيديو جديد» وارفع أول فيديو، وهيظهر هنا كارت جاهز للتشغيل.</p>
+  </div>
+</main>
+
+<dialog id="sheet" class="sheet">
+  <h2 id="sheetTitle">فيديو جديد</h2>
+  <label for="title">اسم الفيديو</label>
+  <input type="text" id="title" placeholder="مثال: نادين والبذرة اللي بتغني">
+  <label for="file">ملف الفيديو</label>
+  <input type="file" id="file" accept="video/*">
+  <p class="hint">لو لسه معندكش ملف، احفظه كمشروع «لسه بيتعمل» وكمّله بعدين برفع الملف. الفيديو بيتحفظ على الجهاز نفسه وبيشتغل أوفلاين.</p>
+  <div class="actions">
+    <button class="btn" id="btnSave" type="button">حفظ</button>
+    <button class="btn ghost" id="btnCancel" type="button">إلغاء</button>
+  </div>
+</dialog>
+
+<dialog id="player">
+  <video id="playerVideo" controls playsinline></video>
+  <div class="dlg-bar">
+    <b id="playerTitle"></b>
+    <button class="btn ghost" id="btnDelete" type="button">حذف</button>
+    <button class="btn" id="btnClose" type="button">قفل</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+/* Video projects are independent from stories: own store, own status. */
+const DB='nadeen-video-studio', STORE='projects';
+let db=null, editingId=null, playingId=null;
+const $=id=>document.getElementById(id);
+const urls=new Map();
+
+function openDB(){return new Promise((res,rej)=>{
+  const r=indexedDB.open(DB,1);
+  r.onupgradeneeded=()=>{r.result.createObjectStore(STORE,{keyPath:'id'});};
+  r.onsuccess=()=>{db=r.result;res();}; r.onerror=()=>rej(r.error);
+});}
+function tx(mode,fn){return new Promise((res,rej)=>{
+  const t=db.transaction(STORE,mode), s=t.objectStore(STORE), out=fn(s);
+  t.oncomplete=()=>res(out&&out.result); t.onerror=()=>rej(t.error);
+});}
+const all=()=>tx('readonly',s=>s.getAll());
+const put=p=>tx('readwrite',s=>s.put(p));
+const del=id=>tx('readwrite',s=>s.delete(id));
+
+function fmtDur(sec){if(!sec||!isFinite(sec))return'—';sec=Math.round(sec);
+  const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}
+function urlFor(p){if(!p.blob)return null;
+  if(!urls.has(p.id))urls.set(p.id,URL.createObjectURL(p.blob));return urls.get(p.id);}
+
+async function render(){
+  const projects=(await all()||[]).sort((a,b)=>b.updatedAt-a.updatedAt);
+  const grid=$('grid'); grid.innerHTML='';
+  $('empty').hidden=projects.length>0;
+  for(const p of projects){
+    const ready=p.status==='ready'&&p.blob;
+    const card=document.createElement('article');card.className='card';
+    const thumb=document.createElement('div');thumb.className='thumb';
+    if(ready){const v=document.createElement('video');
+      v.src=urlFor(p);v.muted=true;v.playsInline=true;v.preload='metadata';
+      v.addEventListener('loadedmetadata',()=>{try{v.currentTime=Math.min(1,v.duration/2);}catch(e){}});
+      thumb.appendChild(v);
+      const play=document.createElement('span');play.className='play';play.textContent='▶';thumb.appendChild(play);
+    }else{thumb.innerHTML='<span style="font-size:44px">🎬</span>';}
+    const meta=document.createElement('div');meta.className='meta';
+    const h=document.createElement('h3');h.textContent=p.title||'فيديو من غير اسم';
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML='<span>'+(ready?fmtDur(p.duration):'—')+'</span>'+
+      '<span class="badge '+(ready?'ready':'draft')+'">'+(ready?'جاهز':'لسه بيتعمل')+'</span>';
+    meta.append(h,row);card.append(thumb,meta);
+    card.addEventListener('click',()=>ready?play(p):openSheet(p));
+    grid.appendChild(card);
+  }
+}
+function openSheet(p){
+  editingId=p?p.id:null;
+  $('sheetTitle').textContent=p?'كمّل الفيديو':'فيديو جديد';
+  $('title').value=p?p.title:'';$('file').value='';
+  $('sheet').showModal();
+}
+function play(p){
+  playingId=p.id;$('playerTitle').textContent=p.title;
+  const v=$('playerVideo');v.src=urlFor(p);$('player').showModal();
+  v.play().catch(()=>{});
+}
+function probeDuration(file){return new Promise(res=>{
+  const v=document.createElement('video');v.preload='metadata';
+  v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);res(v.duration);};
+  v.onerror=()=>res(0);v.src=URL.createObjectURL(file);
+});}
+
+$('btnNew').addEventListener('click',()=>openSheet(null));
+$('btnCancel').addEventListener('click',()=>$('sheet').close());
+$('btnSave').addEventListener('click',async()=>{
+  const title=$('title').value.trim()||'فيديو من غير اسم';
+  const file=$('file').files[0]||null;
+  const existing=editingId?(await all()).find(p=>p.id===editingId):null;
+  const p=existing||{id:'vid-'+Date.now().toString(36),type:'video',scenes:[],voice:null,createdAt:Date.now()};
+  p.title=title;p.updatedAt=Date.now();
+  if(file){p.blob=file;p.duration=await probeDuration(file);p.status='ready';}
+  else if(!p.blob){p.status='draft';p.duration=0;}
+  await put(p);$('sheet').close();render();
+});
+$('btnClose').addEventListener('click',()=>{$('playerVideo').pause();$('player').close();});
+$('player').addEventListener('close',()=>$('playerVideo').pause());
+$('btnDelete').addEventListener('click',async()=>{
+  if(!playingId||!confirm('تحذف الفيديو ده؟'))return;
+  await del(playingId);urls.delete(playingId);
+  $('playerVideo').pause();$('player').close();render();
+});
+openDB().then(render).catch(()=>{document.querySelector('main').innerHTML='<p class="hint">المتصفح مش داعم حفظ الفيديوهات على الجهاز.</p>';});
+</script>
+</body>
+</html>
