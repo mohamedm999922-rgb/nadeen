@@ -35,7 +35,7 @@ main{padding:14px;max-width:640px;margin:auto}
 footer{text-align:center;color:var(--muted);padding:18px;font-weight:700}
 #install{background:var(--teal)}
 </style></head><body>
-<header><h1>📚 تكاليف — أسئلة ومذاكرة</h1><p>من ملفاتك الأربعة • امتحان السبت 19 ديسمبر 3:30</p><p>إعداد محمد مجدي</p></header>
+<header><h1>📚 تكاليف — أسئلة ومذاكرة</h1><p>من ملفاتك الأربعة • امتحان السبت 19 ديسمبر 3:30</p><p>إعداد محمد مجدي • نسخة 3</p></header>
 <main>
 <button class="btn" id="install" type="button">⬇ نزّل التطبيق على موبايلك</button>
 <div class="chips" id="topics"></div>
@@ -86,7 +86,7 @@ function start(shuffle){
   idx=0;score=0;answered=0;show();
 }
 function show(){
-  locked=false;$('feedback').textContent='';$('next').hidden=true;$('expl').hidden=true;
+  locked=false;$('feedback').textContent='';$('next').hidden=true;$('expl').hidden=true;$('expl').style.display='none';
   if(idx>=list.length){
     $('counter').textContent='خلصت';$('question').textContent='نتيجتك: '+score+' من '+answered;
     $('options').innerHTML='';$('fill').style.width='100%';
@@ -105,7 +105,7 @@ function show(){
     b.onclick=()=>answer(i,b);
     box.appendChild(b);
   });
-  if(mode==='study'){$('feedback').textContent='الإجابة الصح متعلمة بالأخضر';$('expl').innerHTML='<b>التعليل:</b> '+q.expl;$('expl').hidden=false;$('next').hidden=false;}
+  if(mode==='study'){$('feedback').textContent='الإجابة الصح متعلمة بالأخضر';$('expl').innerHTML='<b>التعليل:</b> '+q.expl;$('expl').hidden=false;$('expl').style.display='block';$('next').hidden=false;}
 }
 function answer(i,btn){
   if(locked||mode==='study')return;locked=true;answered++;
@@ -118,7 +118,7 @@ function answer(i,btn){
   $('feedback').textContent=ok?'صح يا ميجو ✓':'غلط، الإجابة الصح متعلمة بالأخضر';
   $('feedback').style.color=ok?'var(--green)':'var(--red)';
   $('score').textContent='نتيجتك '+score+' / '+answered;
-  $('expl').innerHTML='<b>التعليل:</b> '+q.expl;$('expl').hidden=false;
+  $('expl').innerHTML='<b>التعليل:</b> '+q.expl;$('expl').hidden=false;$('expl').style.display='block';
   $('next').hidden=false;
 }
 $('next').onclick=()=>{idx++;show();};
