@@ -90,7 +90,7 @@ function show(){
   if(idx>=list.length){
     $('counter').textContent='خلصت';$('question').textContent='نتيجتك: '+score+' من '+answered;
     $('options').innerHTML='';$('fill').style.width='100%';
-    $('feedback').textContent=answered&&score/answered>=.8?'ممتاز يا ميجو، كمل كده':'راجع الغلطات واعمل جولة تانية';
+    $('feedback').textContent=answered&&score/answered>=.8?'ممتاز، كمل كده':'راجع الغلطات واعمل جولة تانية';
     $('score').textContent='';return;
   }
   const q=list[idx];
@@ -115,7 +115,7 @@ function answer(i,btn){
     if(j===q.answer)b.classList.add('right');
     else if(j===i)b.classList.add('wrong');
   });
-  $('feedback').textContent=ok?'صح يا ميجو ✓':'غلط، الإجابة الصح متعلمة بالأخضر';
+  $('feedback').textContent=ok?'صح ✓':'غلط، الإجابة الصح متعلمة بالأخضر';
   $('feedback').style.color=ok?'var(--green)':'var(--red)';
   $('score').textContent='نتيجتك '+score+' / '+answered;
   $('expl').innerHTML='<b>التعليل:</b> '+q.expl;$('expl').hidden=false;$('expl').style.display='block';
