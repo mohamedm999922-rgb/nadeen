@@ -1,0 +1,23 @@
+{
+ "name": "تكاليف — أسئلة ومذاكرة",
+ "short_name": "تكاليف",
+ "start_url": "takaleef.html",
+ "scope": "./",
+ "display": "standalone",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#eef3fa",
+ "theme_color": "#1b3a6e",
+ "icons": [
+  {
+   "src": "takaleef-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "takaleef-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
