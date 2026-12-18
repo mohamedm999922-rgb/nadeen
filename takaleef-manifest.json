@@ -1,7 +1,7 @@
 {
  "name": "تكاليف — أسئلة ومذاكرة",
  "short_name": "تكاليف",
- "start_url": "takaleef.html",
+ "start_url": "takaleef-v3.html",
  "scope": "./",
  "display": "standalone",
  "dir": "rtl",
