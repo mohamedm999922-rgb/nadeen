@@ -1,8 +1,9 @@
-const CACHE = 'maliya-v3';
+const CACHE = 'maliya-v4';
 const ASSETS = [
-  './maliya-v3.html',
+  './maliya-v4.html',
   './maliya-manifest.json',
-  './maliya-icon.svg'
+  './maliya-icon-192.png',
+  './maliya-icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -30,10 +31,10 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('./maliya-v3.html', copy));
+          caches.open(CACHE).then((cache) => cache.put('./maliya-v4.html', copy));
           return response;
         })
-        .catch(() => caches.match('./maliya-v3.html'))
+        .catch(() => caches.match('./maliya-v4.html'))
     );
     return;
   }
