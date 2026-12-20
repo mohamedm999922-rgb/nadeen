@@ -1,0 +1,41 @@
+{
+ "name": "الجزء القادم — أسئلة ومذاكرة",
+ "short_name": "الجزء القادم",
+ "description": "أسئلة ومذاكرة: جزء د. هدى وجزء د. محمد أبو بكر — إعداد محمد مجدي",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "ar",
+ "dir": "rtl",
+ "theme_color": "#1b3a6e",
+ "background_color": "#eef3fa",
+ "prefer_related_applications": false,
+ "icons": [
+  {
+   "src": "../maliya-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../maliya-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../maliya-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

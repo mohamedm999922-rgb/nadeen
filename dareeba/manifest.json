@@ -1,0 +1,41 @@
+{
+ "name": "التحاسب الضريبي ⚖️ — أسئلة ومذاكرة",
+ "short_name": "التحاسب الضريبي",
+ "description": "أسئلة ومذاكرة التحاسب الضريبي: جزء د. أحمد ذكي وأجزاء د. نوران كل جزء لوحده — إعداد محمد مجدي",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "ar",
+ "dir": "rtl",
+ "theme_color": "#0f2a4a",
+ "background_color": "#f4f1e8",
+ "prefer_related_applications": false,
+ "icons": [
+  {
+   "src": "../dareeba-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../dareeba-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../dareeba-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
