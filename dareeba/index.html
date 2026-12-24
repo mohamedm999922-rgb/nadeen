@@ -101,8 +101,43 @@ body.dark .searchbox{background:#1b2740;border-color:#33435f}
 .progbar{height:9px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .progfill{height:100%;background:linear-gradient(90deg,var(--teal),#35b5a4)}
 .result{cursor:pointer}.result:active{transform:scale(.995)}
+/* واجهة شبه السكرين شوت: أزرار فوق وكروت واضحة */
+main{max-width:680px;padding:16px 14px 22px}
+header{border-radius:0 0 34px 34px;padding:28px 20px 30px}
+header h1{font-size:31px}
+.tools{gap:9px;margin:14px 0}
+.tools button{border-radius:999px;padding:16px 4px;font-size:16px;border:0;background:#fff;box-shadow:0 4px 14px rgba(15,42,74,.10)}
+body.dark .tools button{background:#1e2a3f;color:#eef3fb;box-shadow:none}
+body.dark .tools button.on{background:#274b82;color:#ffe9a8}
+.resume{border-radius:26px;padding:22px;border:0;box-shadow:0 10px 28px rgba(15,42,74,.12)}
+body.dark .resume{background:#1b2740}
+.resume h2{font-size:25px}
+.resume .btn{border-radius:18px;padding:17px;font-size:18px}
+#resumeBtn{background:linear-gradient(135deg,#35c48d,#1d9e63);color:#fff}
+body.dark #resumeCancel{background:#141f33;color:#eef3fb;border:0}
+.searchbox{border-radius:18px;padding:16px 18px;border:0;box-shadow:0 4px 14px rgba(15,42,74,.08)}
+body.dark .searchbox{background:#1b2740}
+.chip{border-radius:999px;padding:11px 16px;border:0;box-shadow:0 3px 10px rgba(15,42,74,.08)}
+body.dark .chip{background:#1e2a3f}
+body.dark .chip.on{background:#274b82}
+.selinfo{border:0;border-radius:16px;padding:12px 16px}
+.seg{border:0;border-radius:24px;padding:5px;box-shadow:0 4px 14px rgba(15,42,74,.08)}
+body.dark .seg{background:#1b2740}
+.seg button{border-radius:18px;padding:13px 6px}
+.card,.panel{border:0;border-radius:26px;padding:22px;box-shadow:0 10px 28px rgba(15,42,74,.10)}
+body.dark .card,body.dark .panel{background:#1b2740}
+.meta{font-size:13.5px;font-weight:800}
+.q{font-size:22px;line-height:1.75}
+.opt{border-radius:18px;padding:17px;font-size:18px;border-width:1.5px}
+body.dark .opt{background:#141f33}
+.btn{border-radius:18px;padding:16px}
+body.dark .btn.ghost{background:#141f33;border:0}
+.mistake,.hist{border:0;background:rgba(127,150,190,.10);border-radius:18px;padding:16px}
+.theory,.sum{border:0;border-radius:22px;padding:20px;box-shadow:0 8px 22px rgba(15,42,74,.08)}
+body.dark .theory,body.dark .sum{background:#1b2740}
+#install{border-radius:18px}
 </style></head><body>
-<header><h1>⚖️ التحاسب الضريبي <span class="pct">%</span></h1><p>أسئلة ومذاكرة • جزء د. أحمد ذكي • أجزاء د. نوران كل جزء لوحده • امتحانات سنوات سابقة</p><p>إعداد محمد مجدي • نسخة 10</p><div class="badges"><span class="badge">355 سؤال صح وغلط</span><span class="badge">اختبار + مذاكرة + نظري + ملخص</span><span class="badge">بيشتغل أوفلاين بعد أول فتح</span></div><p>آيفون: Safari ثم مشاركة ثم إضافة إلى الشاشة الرئيسية • أندرويد: Chrome ثم تثبيت التطبيق</p></header>
+<header><h1>⚖️ التحاسب الضريبي <span class="pct">%</span></h1><p>أسئلة ومذاكرة • جزء د. أحمد ذكي • أجزاء د. نوران كل جزء لوحده • امتحانات سنوات سابقة</p><p>إعداد محمد مجدي • نسخة 11</p><div class="badges"><span class="badge">355 سؤال صح وغلط</span><span class="badge">اختبار + مذاكرة + نظري + ملخص</span><span class="badge">بيشتغل أوفلاين بعد أول فتح</span></div><p>آيفون: Safari ثم مشاركة ثم إضافة إلى الشاشة الرئيسية • أندرويد: Chrome ثم تثبيت التطبيق</p></header>
 <main>
 <button class="btn" id="install" type="button">⬇ نزّل التطبيق على موبايلك</button>
 
@@ -167,7 +202,7 @@ let mistakes=lsGet(LS.mistakes,{});
 let historyLog=lsGet(LS.history,[]);
 let qprogress=lsGet(LS.progress,{});
 let sessionId=Date.now(), sessionLabel='', sessionRecorded=false, currentChoice=null, suppressSave=false, pendingResume=null;
-function applyTheme(t){document.body.classList.toggle('dark',t==='dark');$('toolTheme').textContent=t==='dark'?'المظهر: غامق':'المظهر: فاتح';lsSet(LS.theme,t);}
+function applyTheme(t,manual){document.body.classList.toggle('dark',t==='dark');$('toolTheme').textContent=t==='dark'?'المظهر: غامق':'المظهر: فاتح';lsSet(LS.theme,t);if(manual)lsSet('dareeba_theme_manual','1');}
 function saveOpen(){
   if(suppressSave||mode!=='quiz')return;
   if(!list.length||idx>=list.length){lsDel(LS.open);return;}
@@ -254,14 +289,14 @@ function startMistakes(){
   show();saveOpen();$('quizCard').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function exportProgress(){
-  const data={app:'dareeba',version:10,mistakes:mistakes,history:historyLog,theme:lsGet(LS.theme,'light'),open:lsGet(LS.open,null),progress:qprogress};
+  const data={app:'dareeba',version:10,mistakes:mistakes,history:historyLog,theme:lsGet(LS.theme,'dark'),open:lsGet(LS.open,null),progress:qprogress};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download='dareeba-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 $('searchInput').oninput=doSearch;
 $('toolMistakes').onclick=()=>togglePanel('mistakes');
 $('toolHistory').onclick=()=>togglePanel('history');
-$('toolTheme').onclick=()=>applyTheme(document.body.classList.contains('dark')?'light':'dark');
+$('toolTheme').onclick=()=>applyTheme(document.body.classList.contains('dark')?'light':'dark',true);
 $('toolImport').onclick=()=>$('importFile').click();
 $('importFile').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
@@ -271,7 +306,7 @@ $('importFile').onchange=e=>{
     if(Array.isArray(d.history))historyLog=d.history;
     if(d.progress&&typeof d.progress==='object')qprogress=d.progress;
     lsSet(LS.mistakes,mistakes);lsSet(LS.history,historyLog);lsSet(LS.progress,qprogress);refreshChips();
-    if(d.theme)applyTheme(d.theme);
+    if(d.theme)applyTheme(d.theme,true);
     if(d.open)lsSet(LS.open,d.open);else lsDel(LS.open);
     renderMistakes();renderHistory();checkResume();
     alert('تم استيراد تقدمك بنجاح');
@@ -313,7 +348,7 @@ $('resumeBtn').onclick=()=>{
 $('resumeCancel').onclick=()=>{
   lsDel(LS.open);pendingResume=null;$('resumeCard').hidden=true;suppressSave=false;start(false);
 };
-applyTheme(lsGet(LS.theme,'light'));renderMistakes();renderHistory();
+applyTheme(lsGet('dareeba_theme_manual',null)?lsGet(LS.theme,'dark'):'dark');renderMistakes();renderHistory();
 function refreshChips(){
   const allOn=selected.size===allTopics.length;
   chipEls['الكل'].classList.toggle('on',allOn);
