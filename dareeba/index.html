@@ -70,10 +70,59 @@ footer{color:#7a5f08}
 .theory ul{margin:4px 0;padding-inline-start:20px}
 .theory li{margin:5px 0}
 .trap{margin-top:14px;background:#fdebee;border:1.5px solid #e5a3ab;border-radius:14px;padding:12px 14px;font-weight:800;color:#8c1d28}
+
+/* نسخة 10: أخطائي / سجلّي / المظهر / اختبار مفتوح */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.tools button{border:1.5px solid #d8cfb2;background:#fffdf7;color:var(--ink);border-radius:16px;padding:13px 4px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(15,42,74,.07)}
+.tools button.on{background:var(--navy);border-color:var(--gold);color:#ffe9a8}
+.resume{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:0 8px 22px rgba(15,42,74,.09)}
+.resume h2{margin:0 0 6px;font-size:22px}.resume p{margin:0;color:var(--muted);font-weight:700;line-height:1.7}
+.resume .row{margin-top:4px}.resume .btn{margin-top:12px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(15,42,74,.09)}
+.panel h2{margin:0 0 8px;font-size:22px}.panel .empty{color:var(--muted);font-weight:700;line-height:1.8}
+.mistake{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;line-height:1.8}
+.mistake .topic{color:var(--muted);font-size:13px;font-weight:800}.mistake .mq{font-weight:800;font-size:17px}
+.mistake .rightans{color:var(--green);font-weight:900}.mistake .mexpl{background:#fff8e1;border:1px solid #e8d48a;border-radius:12px;padding:10px 12px;margin-top:8px}
+.hist{border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:10px;line-height:1.8}
+.hist b{font-size:18px}.hist .when{color:var(--muted);font-size:13px;font-weight:700}
+body.dark{background:linear-gradient(180deg,#0b1220,#111a2b 240px);--bg:#111a2b;--card:#1b2740;--ink:#f2f5fb;--muted:#aebbd2;--line:#33435f;--navy:#274b82;--teal:#15947f}
+body.dark .chip,body.dark .tools button,body.dark .seg,body.dark .btn.ghost{background:#1b2740;color:var(--ink);border-color:#33435f}
+body.dark .chip.on,body.dark .tools button.on{background:#274b82;color:#ffe9a8;border-color:var(--gold)}
+body.dark .selinfo{background:#2a2410;color:#ffe9a8}
+body.dark .opt{background:#162238;color:var(--ink);border-color:#33435f}
+body.dark .opt.right{background:#123526;color:#6fe3a5}body.dark .opt.wrong{background:#3d1620;color:#ff9aa8}
+body.dark .sum,body.dark .theory{background:#1b2740;color:var(--ink);border-color:#33435f}
+body.dark .expl,body.dark .mistake .mexpl{background:#2a2410;border-color:#6b5a1e;color:var(--ink)}
+body.dark .warn,body.dark .trap{background:#3d1620;color:#ffb3bc}
+body.dark footer{color:#aebbd2}
+.searchbox{width:100%;border:1.5px solid #d8cfb2;background:#fffdf7;color:var(--ink);border-radius:16px;padding:14px 16px;font-size:16px;font-weight:700;margin:0 0 12px}
+body.dark .searchbox{background:#1b2740;border-color:#33435f}
+.progrow{margin-top:12px}.progrow .plabel{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:5px}
+.progbar{height:9px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progfill{height:100%;background:linear-gradient(90deg,var(--teal),#35b5a4)}
+.result{cursor:pointer}.result:active{transform:scale(.995)}
 </style></head><body>
-<header><h1>⚖️ التحاسب الضريبي <span class="pct">%</span></h1><p>أسئلة ومذاكرة • جزء د. أحمد ذكي • أجزاء د. نوران كل جزء لوحده • امتحانات سنوات سابقة</p><p>إعداد محمد مجدي • نسخة 9</p><div class="badges"><span class="badge">355 سؤال صح وغلط</span><span class="badge">اختبار + مذاكرة + نظري + ملخص</span><span class="badge">بيشتغل أوفلاين بعد أول فتح</span></div><p>آيفون: Safari ثم مشاركة ثم إضافة إلى الشاشة الرئيسية • أندرويد: Chrome ثم تثبيت التطبيق</p></header>
+<header><h1>⚖️ التحاسب الضريبي <span class="pct">%</span></h1><p>أسئلة ومذاكرة • جزء د. أحمد ذكي • أجزاء د. نوران كل جزء لوحده • امتحانات سنوات سابقة</p><p>إعداد محمد مجدي • نسخة 10</p><div class="badges"><span class="badge">355 سؤال صح وغلط</span><span class="badge">اختبار + مذاكرة + نظري + ملخص</span><span class="badge">بيشتغل أوفلاين بعد أول فتح</span></div><p>آيفون: Safari ثم مشاركة ثم إضافة إلى الشاشة الرئيسية • أندرويد: Chrome ثم تثبيت التطبيق</p></header>
 <main>
 <button class="btn" id="install" type="button">⬇ نزّل التطبيق على موبايلك</button>
+
+<div class="tools">
+<button id="toolMistakes" type="button">أخطائي</button>
+<button id="toolHistory" type="button">سجلّي</button>
+<button id="toolTheme" type="button">المظهر</button>
+<button id="toolImport" type="button">استيراد</button>
+</div>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+<section class="resume" id="resumeCard" hidden>
+<h2>فيه اختبار مفتوح</h2>
+<p id="resumeInfo"></p>
+<div class="row">
+<button class="btn" id="resumeBtn" type="button">كمّل من مكانك</button>
+<button class="btn ghost" id="resumeCancel" type="button">إلغاء</button>
+</div>
+</section>
+<input class="searchbox" id="searchInput" type="search" placeholder="🔎 ابحث في الأسئلة والتعليل...">
+<section class="panel" id="searchPanel" hidden><h2>نتائج البحث</h2><p class="empty" id="searchCount"></p><div id="searchResults"></div></section>
 <p class="hint">اختار جزء واحد أو كذا جزء مع بعض، أو دوس «الكل»:</p>
 <div class="chips" id="topics"></div>
 <div class="selinfo" id="selinfo"></div>
@@ -82,6 +131,9 @@ footer{color:#7a5f08}
 <button id="modeStudy" type="button">مذاكرة بالإجابة</button>
 <button id="modeTheory" type="button">مذاكرة نظري</button><button id="modeSummary" type="button">ملخص</button>
 </div>
+
+<section class="panel" id="mistakesPanel" hidden></section>
+<section class="panel" id="historyPanel" hidden></section>
 <section class="card" id="quizCard">
 <div class="meta"><span id="counter"></span><span id="score"></span></div>
 <div class="bar"><div class="fill" id="fill"></div></div>
@@ -105,20 +157,175 @@ const $=id=>document.getElementById(id);
 let mode='quiz', list=[], idx=0, score=0, answered=0, locked=false;
 const allTopics=[...new Set(QS.map(q=>q.topic)),...THEORY.map(t=>t[0]).filter(t=>!QS.some(q=>q.topic===t))];
 const selected=new Set(allTopics);
-const counts={};QS.forEach(q=>counts[q.topic]=(counts[q.topic]||0)+1);
+const counts={};QS.forEach((q,i)=>{q._id=i;counts[q.topic]=(counts[q.topic]||0)+1;});
 const chipEls={};
+const LS={open:'dareeba_open_v10',mistakes:'dareeba_mistakes_v10',history:'dareeba_history_v10',theme:'dareeba_theme_v10',progress:'dareeba_progress_v10'};
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+let mistakes=lsGet(LS.mistakes,{});
+let historyLog=lsGet(LS.history,[]);
+let qprogress=lsGet(LS.progress,{});
+let sessionId=Date.now(), sessionLabel='', sessionRecorded=false, currentChoice=null, suppressSave=false, pendingResume=null;
+function applyTheme(t){document.body.classList.toggle('dark',t==='dark');$('toolTheme').textContent=t==='dark'?'المظهر: غامق':'المظهر: فاتح';lsSet(LS.theme,t);}
+function saveOpen(){
+  if(suppressSave||mode!=='quiz')return;
+  if(!list.length||idx>=list.length){lsDel(LS.open);return;}
+  lsSet(LS.open,{ids:list.map(q=>q._id),idx:idx,score:score,answered:answered,choice:currentChoice,selected:[...selected],label:sessionLabel,sessionId:sessionId,recorded:sessionRecorded,savedAt:Date.now()});
+}
+function recordHistory(){
+  if(sessionRecorded||answered===0)return;sessionRecorded=true;
+  historyLog.unshift({date:new Date().toISOString(),label:sessionLabel||[...selected].join(' + '),score:score,answered:answered,total:list.length});
+  historyLog=historyLog.slice(0,100);lsSet(LS.history,historyLog);
+}
+function fmtDate(iso){try{return new Date(iso).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});}catch(e){return iso;}}
+function renderMistakes(){
+  const ids=Object.keys(mistakes).map(Number).filter(id=>QS[id]).sort((a,b)=>(mistakes[b].last||0)-(mistakes[a].last||0));
+  $('toolMistakes').textContent='أخطائي'+(ids.length?' ('+ids.length+')':'');
+  $('mistakesPanel').innerHTML='<h2>أخطائي</h2>'+(ids.length?
+    '<p class="empty">الأسئلة اللي غلطت فيها محفوظة هنا على موبايلك. لو جاوبت السؤال صح بعد كده هيتشال من أخطائي.</p>'+
+    '<div class="row"><button class="btn" id="quizMistakes" type="button">اختبر أخطائي ('+ids.length+')</button>'+
+    '<button class="btn ghost" id="clearMistakes" type="button">مسح أخطائي</button></div>'+
+    ids.map(id=>{const q=QS[id];return '<div class="mistake"><div class="topic">'+esc(q.topic)+' • غلطت فيها '+(mistakes[id].count||1)+' مرة</div>'+
+      '<div class="mq">'+esc(q.q)+'</div><div class="rightans">الإجابة الصح: '+esc(q.options[q.answer])+'</div>'+
+      '<div class="mexpl"><b>التعليل:</b> '+esc(q.expl)+'</div></div>';}).join('')
+    :'<p class="empty">لسه مفيش أخطاء محفوظة. أي سؤال تغلط فيه في الاختبار هيظهر هنا.</p>');
+  const qb=$('quizMistakes');if(qb)qb.onclick=()=>startMistakes();
+  const cb=$('clearMistakes');if(cb)cb.onclick=()=>{if(confirm('تمسح كل أخطائك المحفوظة؟')){mistakes={};lsSet(LS.mistakes,mistakes);renderMistakes();}};
+}
+function renderHistory(){
+  const progHtml='<h2>تقدمي في كل جزء</h2>'+allTopics.filter(t=>counts[t]).map(t=>{
+    const done=topicDone(t),total=counts[t],pct=total?Math.round(done/total*100):0;
+    return '<div class="progrow"><div class="plabel"><span>'+esc(t)+'</span><span>'+done+' / '+total+' ('+pct+'٪)</span></div>'+
+      '<div class="progbar"><div class="progfill" style="width:'+pct+'%"></div></div></div>';}).join('')+
+    '<div class="row"><button class="btn ghost" id="clearProgress" type="button">تصفير عدّاد التقدم</button></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">';
+  $('historyPanel').innerHTML=progHtml+'<h2>سجلّي</h2>'+(historyLog.length?
+    '<div class="row"><button class="btn ghost" id="exportBtn" type="button">تصدير نسخة</button>'+
+    '<button class="btn ghost" id="clearHistory" type="button">مسح السجل</button></div>'+
+    historyLog.map(h=>{const pct=h.answered?Math.round(h.score/h.answered*100):0;
+      return '<div class="hist"><b>'+h.score+' من '+h.answered+' ('+pct+'٪)</b><div>'+esc(h.label||'')+'</div>'+
+      '<div class="when">'+esc(fmtDate(h.date))+' • الاختبار كان '+h.total+' سؤال</div></div>';}).join('')
+    :'<p class="empty">لسه مفيش نتائج محفوظة. لما تخلص اختبار نتيجته هتظهر هنا.</p>'+
+     '<div class="row"><button class="btn ghost" id="exportBtn" type="button">تصدير نسخة</button></div>');
+  const cp=$('clearProgress');if(cp)cp.onclick=()=>{if(confirm('تصفّر عدّاد التقدم لكل الأجزاء؟')){qprogress={};lsSet(LS.progress,qprogress);renderHistory();refreshChips();}};
+  const eb=$('exportBtn');if(eb)eb.onclick=exportProgress;
+  const cb=$('clearHistory');if(cb)cb.onclick=()=>{if(confirm('تمسح سجل النتائج؟')){historyLog=[];lsSet(LS.history,historyLog);renderHistory();}};
+}
+function togglePanel(which){
+  const mp=$('mistakesPanel'),hp=$('historyPanel');
+  const showM=which==='mistakes'&&mp.hidden, showH=which==='history'&&hp.hidden;
+  mp.hidden=!showM;hp.hidden=!showH;
+  $('toolMistakes').classList.toggle('on',showM);$('toolHistory').classList.toggle('on',showH);
+  if(showM){renderMistakes();mp.scrollIntoView({behavior:'smooth',block:'start'});}
+  if(showH){renderHistory();hp.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function topicDone(t){return QS.filter(q=>q.topic===t&&qprogress[q._id]).length;}
+function normAr(t){return (t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');}
+function startSingle(id){
+  mode='study';$('modeQuiz').className='';$('modeStudy').className='on';$('modeTheory').className='';$('modeSummary').className='';
+  $('quizCard').hidden=false;$('summary').hidden=true;$('theory').hidden=true;
+  list=[QS[id]];idx=0;score=0;answered=0;currentChoice=null;sessionLabel='بحث';
+  show();$('quizCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function doSearch(){
+  const raw=$('searchInput').value.trim(),term=normAr(raw);
+  const panel=$('searchPanel'),box=$('searchResults');box.innerHTML='';
+  if(term.length<2){panel.hidden=true;return;}
+  const hits=QS.filter(q=>normAr(q.q+' '+q.topic+' '+q.expl).includes(term));
+  panel.hidden=false;
+  $('searchCount').textContent=hits.length?('لقينا '+hits.length+' سؤال'+(hits.length>30?'، ودول أول 30 — دوس على السؤال عشان تذاكره':'')):'مفيش أسئلة مطابقة لبحثك';
+  hits.slice(0,30).forEach(q=>{
+    const card=document.createElement('div');card.className='mistake result';
+    const t=document.createElement('div');t.className='topic';t.textContent=q.topic;
+    const mq=document.createElement('div');mq.className='mq';mq.textContent=q.q;
+    const ra=document.createElement('div');ra.className='rightans';ra.textContent='الإجابة الصح: '+q.options[q.answer];
+    card.appendChild(t);card.appendChild(mq);card.appendChild(ra);
+    card.onclick=()=>startSingle(q._id);
+    box.appendChild(card);
+  });
+}
+function startMistakes(){
+  const ids=Object.keys(mistakes).map(Number).filter(id=>QS[id]);
+  if(!ids.length)return;
+  mode='quiz';$('modeQuiz').className='on';$('modeStudy').className='';$('modeTheory').className='';$('modeSummary').className='';
+  $('quizCard').hidden=false;$('summary').hidden=true;$('theory').hidden=true;
+  list=ids.map(id=>QS[id]);idx=0;score=0;answered=0;currentChoice=null;sessionId=Date.now();sessionLabel='أخطائي';sessionRecorded=false;
+  $('resumeCard').hidden=true;pendingResume=null;suppressSave=false;
+  show();saveOpen();$('quizCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function exportProgress(){
+  const data={app:'dareeba',version:10,mistakes:mistakes,history:historyLog,theme:lsGet(LS.theme,'light'),open:lsGet(LS.open,null),progress:qprogress};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='dareeba-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('searchInput').oninput=doSearch;
+$('toolMistakes').onclick=()=>togglePanel('mistakes');
+$('toolHistory').onclick=()=>togglePanel('history');
+$('toolTheme').onclick=()=>applyTheme(document.body.classList.contains('dark')?'light':'dark');
+$('toolImport').onclick=()=>$('importFile').click();
+$('importFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{const d=JSON.parse(t);
+    if(!d||d.app!=='dareeba')throw new Error('bad');
+    if(d.mistakes&&typeof d.mistakes==='object')mistakes=d.mistakes;
+    if(Array.isArray(d.history))historyLog=d.history;
+    if(d.progress&&typeof d.progress==='object')qprogress=d.progress;
+    lsSet(LS.mistakes,mistakes);lsSet(LS.history,historyLog);lsSet(LS.progress,qprogress);refreshChips();
+    if(d.theme)applyTheme(d.theme);
+    if(d.open)lsSet(LS.open,d.open);else lsDel(LS.open);
+    renderMistakes();renderHistory();checkResume();
+    alert('تم استيراد تقدمك بنجاح');
+  }).catch(()=>alert('الملف ده مش ملف تقدم من التطبيق'));
+  e.target.value='';
+};
+function checkResume(){
+  const saved=lsGet(LS.open,null);
+  if(saved&&Array.isArray(saved.ids)&&saved.ids.length&&saved.idx<saved.ids.length&&saved.ids.every(id=>QS[id])){
+    pendingResume=saved;suppressSave=true;
+    $('resumeInfo').textContent=(saved.label||'طرق ومشكلات التحاسب الضريبي')+' • سؤال '+Math.min(saved.idx+1,saved.ids.length)+' من '+saved.ids.length+' • نتيجتك '+saved.score+' / '+saved.answered;
+    $('resumeCard').hidden=false;
+  }else{pendingResume=null;$('resumeCard').hidden=true;if(saved)lsDel(LS.open);}
+}
+$('resumeBtn').onclick=()=>{
+  if(!pendingResume)return;const sv=pendingResume;
+  selected.clear();(sv.selected||[]).forEach(t=>{if(allTopics.includes(t))selected.add(t);});
+  if(!selected.size)allTopics.forEach(t=>selected.add(t));
+  refreshChips();
+  mode='quiz';$('modeQuiz').className='on';$('modeStudy').className='';$('modeTheory').className='';$('modeSummary').className='';
+  $('quizCard').hidden=false;$('summary').hidden=true;$('theory').hidden=true;
+  list=sv.ids.map(id=>QS[id]);idx=sv.idx;score=sv.score;answered=sv.answered;
+  sessionId=sv.sessionId||Date.now();sessionLabel=sv.label||'';sessionRecorded=!!sv.recorded;
+  $('resumeCard').hidden=true;pendingResume=null;suppressSave=false;
+  show();
+  if(sv.choice!==null&&sv.choice!==undefined&&idx<list.length){
+    currentChoice=sv.choice;locked=true;const q=list[idx];
+    [...$('options').children].forEach((b,j)=>{if(j===q.answer)b.classList.add('right');else if(j===sv.choice)b.classList.add('wrong');});
+    const ok=sv.choice===q.answer;
+    $('feedback').textContent=ok?'صح':'غلط، الإجابة الصح متعلمة بالأخضر';
+    $('feedback').style.color=ok?'var(--green)':'var(--red)';
+    $('score').textContent='نتيجتك '+score+' / '+answered;
+    $('expl').innerHTML='<b>التعليل:</b> '+q.expl;$('expl').hidden=false;$('expl').style.display='block';
+    if(q.warn){$('warn').textContent=q.warn;$('warn').hidden=false;$('warn').style.display='block';}
+    $('next').hidden=false;
+  }
+  saveOpen();$('quizCard').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('resumeCancel').onclick=()=>{
+  lsDel(LS.open);pendingResume=null;$('resumeCard').hidden=true;suppressSave=false;start(false);
+};
+applyTheme(lsGet(LS.theme,'light'));renderMistakes();renderHistory();
 function refreshChips(){
   const allOn=selected.size===allTopics.length;
   chipEls['الكل'].classList.toggle('on',allOn);
-  chipEls['الكل'].textContent=(allOn?'✓ ':'')+'الكل ('+QS.length+')';
+  chipEls['الكل'].textContent=(allOn?'✓ ':'')+'الكل ('+QS.filter(q=>qprogress[q._id]).length+'/'+QS.length+')';
   allTopics.forEach(t=>{
     const on=selected.has(t);
     chipEls[t].classList.toggle('on',on);
-    chipEls[t].textContent=(on?'✓ ':'')+t+(counts[t]?' ('+counts[t]+')':' (نظري)');
+    chipEls[t].textContent=(on?'✓ ':'')+t+(counts[t]?' ('+topicDone(t)+'/'+counts[t]+')':' (نظري)');
   });
   const n=QS.filter(q=>selected.has(q.topic)).length;
   $('selinfo').textContent=selected.size===0?'اختار جزء واحد على الأقل عشان تبدأ':
-    (n===0?'قسم نظري فقط — افتح مذاكرة نظري':'الاختبار: '+n+' سؤال من: '+[...selected].join(' + '));
+    (n===0?'قسم نظري فقط — افتح مذاكرة نظري':'الاختبار: '+n+' سؤال • تقدمك في المختار: '+QS.filter(q=>selected.has(q.topic)&&qprogress[q._id]).length+' من '+n);
 }
 ['الكل',...allTopics].forEach(t=>{
   const b=document.createElement('button');b.type='button';b.className='chip';
@@ -153,15 +360,17 @@ $('summary').innerHTML=SUMMARY.map(s=>'<div class="sum"><h3>'+s[0]+'</h3>'+s[1]+
 function start(shuffle){
   list=QS.filter(q=>selected.has(q.topic)).slice();
   if(shuffle)list.sort(()=>Math.random()-.5);
-  idx=0;score=0;answered=0;show();
+  idx=0;score=0;answered=0;currentChoice=null;sessionId=Date.now();sessionLabel=selected.size===allTopics.length?'طرق ومشكلات التحاسب الضريبي':(selected.size>3?[...selected][0]+' + '+(selected.size-1)+' أجزاء تانية':[...selected].join(' + '));sessionRecorded=false;
+  show();saveOpen();
 }
 function show(){
-  locked=false;$('feedback').textContent='';$('next').hidden=true;$('expl').hidden=true;$('expl').style.display='none';$('warn').hidden=true;$('warn').style.display='none';
+  locked=false;currentChoice=null;$('feedback').textContent='';$('next').hidden=true;$('expl').hidden=true;$('expl').style.display='none';$('warn').hidden=true;$('warn').style.display='none';
   if(list.length===0){
     $('counter').textContent='';$('question').textContent='اختار جزء واحد على الأقل من فوق عشان تبدأ الاختبار';
     $('options').innerHTML='';$('fill').style.width='0%';$('score').textContent='';return;
   }
   if(idx>=list.length){
+    recordHistory();lsDel(LS.open);renderHistory();
     $('counter').textContent='خلصت';$('question').textContent='نتيجتك: '+score+' من '+answered;
     $('options').innerHTML='';$('fill').style.width='100%';
     $('feedback').textContent=answered&&score/answered>=.8?'ممتاز، كمل كده':'راجع الغلطات واعمل جولة تانية';
@@ -182,9 +391,11 @@ function show(){
   if(mode==='study'){$('feedback').textContent='الإجابة الصح متعلمة بالأخضر';$('expl').innerHTML='<b>التعليل:</b> '+q.expl;$('expl').hidden=false;$('expl').style.display='block';if(q.warn){$('warn').textContent=q.warn;$('warn').hidden=false;$('warn').style.display='block';}$('next').hidden=false;}
 }
 function answer(i,btn){
-  if(locked||mode==='study')return;locked=true;answered++;
+  if(locked||mode==='study')return;locked=true;answered++;currentChoice=i;
   const q=list[idx], ok=i===q.answer;
-  if(ok)score++;
+  const pp=qprogress[q._id]||{a:0,c:0};pp.a++;if(ok)pp.c++;pp.last=Date.now();qprogress[q._id]=pp;lsSet(LS.progress,qprogress);refreshChips();
+  if(ok){score++;if(mistakes[q._id]){delete mistakes[q._id];lsSet(LS.mistakes,mistakes);renderMistakes();}}
+  else{const prev=mistakes[q._id]||{count:0};mistakes[q._id]={count:(prev.count||0)+1,last:Date.now()};lsSet(LS.mistakes,mistakes);renderMistakes();}
   [...$('options').children].forEach((b,j)=>{
     if(j===q.answer)b.classList.add('right');
     else if(j===i)b.classList.add('wrong');
@@ -193,9 +404,9 @@ function answer(i,btn){
   $('feedback').style.color=ok?'var(--green)':'var(--red)';
   $('score').textContent='نتيجتك '+score+' / '+answered;
   $('expl').innerHTML='<b>التعليل:</b> '+q.expl;$('expl').hidden=false;$('expl').style.display='block';if(q.warn){$('warn').textContent=q.warn;$('warn').hidden=false;$('warn').style.display='block';}
-  $('next').hidden=false;
+  $('next').hidden=false;saveOpen();
 }
-$('next').onclick=()=>{idx++;show();};
+$('next').onclick=()=>{idx++;show();saveOpen();};
 $('shuffle').onclick=()=>start(true);
 $('restart').onclick=()=>start(false);
 let deferred=null;
@@ -206,5 +417,5 @@ $('install').onclick=async()=>{
   alert(ios?'على الآيفون: دوس زر المشاركة تحت في Safari وبعدين إضافة إلى الشاشة الرئيسية':'على الأندرويد: دوس ⋮ فوق في Chrome وبعدين تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية');
 };
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-start(false);
+checkResume();start(false);if(pendingResume)suppressSave=true;
 </script></body></html>
