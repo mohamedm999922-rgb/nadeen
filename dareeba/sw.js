@@ -1,4 +1,4 @@
-const CACHE='dareeba-app-v7';
+const CACHE='dareeba-app-v8';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg','../dareeba-icon-192.png','../dareeba-icon-512.png','../dareeba-icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dareeba-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
